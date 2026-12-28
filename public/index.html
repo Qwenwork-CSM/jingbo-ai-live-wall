@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>2026年京博AI大会 · 实时听记导播台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img class="logo-jb" src="/logo-jingbo.png" alt="" />
+          <span class="logo-x">×</span>
+          <img class="logo-qw" src="/logo-qwenwork.svg" alt="" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-line">
+            <h1>2026年京博AI大会</h1>
+            <span class="brand-sub">实时听记 · 导播台</span>
+          </div>
+          <p class="brand-tag">用 AI 提升组织盈利能力 · 12.30</p>
+        </div>
+      </div>
+      <div class="top-status">
+        <div class="status-pill" id="statePill"><i class="dot"></i><span id="stateText">待机</span></div>
+        <div class="status-pill soft" id="sourcePill"><span class="src-ico"></span><span id="sourceText">系统音频</span></div>
+        <div class="clock" id="clock">--:--:--</div>
+      </div>
+      <div class="top-actions">
+        <label class="model-picker" for="modelSelect">
+          <span>分析模型</span>
+          <select id="modelSelect" aria-label="分析模型"></select>
+        </label>
+        <button class="icon-btn" id="screenBtn" type="button" title="打开 75 寸副屏展示窗口">打开副屏大屏 ↗</button>
+      </div>
+    </header>
+    
+    <main class="stage">
+      <section class="panel live-panel" aria-label="实时转写">
+        <div class="panel-top">
+          <div class="live-title">
+            <span class="live-badge"><i></i>LIVE</span>
+            <div>
+              <h2>现场实时转写</h2>
+              <p id="panelSub">等待开始</p>
+            </div>
+          </div>
+          <div class="source-tabs" id="sourceTabs" role="tablist" aria-label="音频源">
+            <button type="button" data-source="display" class="active" role="tab" aria-selected="true">系统音频</button>
+            <button type="button" data-source="mic" role="tab" aria-selected="false">麦克风</button>
+            <button type="button" data-source="demo" role="tab" aria-selected="false">演示模式</button>
+          </div>
+          <select id="micSelect" class="mic-select" hidden aria-label="选择麦克风输入设备"></select>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+        </div>
+
+        <div class="speaker-strip">
+          <div class="mascot" id="mascot" aria-hidden="true">
+            <img src="/mascot.png" alt="" />
+          </div>
+          <div class="speaker-info">
+            <strong id="speakerTitle">京小博待命中</strong>
+            <span id="speakerHint">点击下方「开始捕获」，选择屏幕或麦克风</span>
+          </div>
+          <div class="input-meter" id="inputMeter" title="实时输入电平：说话或播放声音时应有明显跳动">
+            <span class="meter-label">输入</span>
+            <span class="meter-track"><b id="inputLevelBar"></b></span>
+          </div>
+          <div class="asr-meter" id="asrMeter"><i></i><span id="asrStateText">识别链路未连接</span></div>
+        </div>
+
+        <div class="alert" id="alert" hidden role="alert">
+          <span class="alert-ico" id="alertIco">!</span>
+          <div class="alert-body">
+            <strong id="alertTitle"></strong>
+            <p id="alertMsg"></p>
+          </div>
+          <button id="alertClose" type="button" aria-label="关闭提示">×</button>
+        </div>
+
+        <div class="transcript-wrap">
+          <div class="transcript" id="transcript" aria-live="polite"></div>
+          <button class="jump-bottom" id="jumpBottom" type="button" hidden>↓ 回到最新</button>
+        </div>
+
+        <div class="panel-bottom">
+          <div class="stats">
+            <span id="charCount">0 字</span>
+            <span class="dot-sep">·</span>
+            <span id="segCount">0 段</span>
+            <span class="dot-sep">·</span>
+            <span id="asrSpec" class="hide-sm">16kHz · PCM · 自动断句</span>
+          </div>
+          <div class="panel-tools">
+            <span class="analysis-pill idle" id="analysisPill"><i></i><span id="analysisPillText">等待分析</span></span>
+            <button class="chip-btn" id="analyzeNow" type="button" title="用当前转写立刻刷新分析结果">立即分析</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="智能分析">
+        <section class="card summary-card" id="summaryCard">
+          <div class="card-head">
+            <span class="kicker">SUMMARY</span>
+            <h3>本段摘要</h3>
+            <span class="card-meta" id="summaryMeta">—</span>
+          </div>
+          <div class="topic-line" id="topicLine" hidden><span>当前议题</span><strong id="topicText"></strong></div>
+          <p class="summary-text" id="summaryText">开始讲话后，AI 会把零散的口语实时整理成一段清晰摘要。</p>
+          <div class="summary-skeleton" id="summarySkeleton" hidden><i></i><i></i><i class="short"></i></div>
+        </section>
+
+        <section class="card points-card">
+          <div class="card-head">
+            <span class="kicker">KEY POINTS</span>
+            <h3>核心知识点</h3>
+            <span class="card-meta" id="pointsCount"></span>
+          </div>
+          <ol class="points-list" id="pointsList"></ol>
+          <p class="empty-line" id="pointsEmpty">AI 会提炼每个段落的观点、做法与价值。</p>
+        </section>
+
+        <section class="card quote-card" id="quoteCard">
+          <div class="card-head">
+            <span class="kicker">GOLDEN QUOTE</span>
+            <h3>金句</h3>
+            <span class="card-meta" id="quoteMeta"></span>
+          </div>
+          <div class="quote-body">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text" id="quoteText">值得被记住的那句话，会在这里被高亮。</p>
+          </div>
+          <div class="quote-more" id="quoteMore" hidden></div>
+        </section>
+
+        <section class="card terms-card">
+          <div class="card-head">
+            <span class="kicker">GLOSSARY</span>
+            <h3>名词解释</h3>
+            <span class="card-meta">AI 解读 · 仅供参考</span>
+          </div>
+          <div class="terms-list" id="termsList"></div>
+          <p class="empty-line" id="termsEmpty">听到陌生概念（如 PTP、FDE）时，会自动生成一张名词卡。</p>
+          <form class="ask-term" id="askForm" autocomplete="off">
+            <input id="askInput" type="text" maxlength="30" placeholder="没听懂？输入术语，现场查一下" aria-label="输入要解释的术语" />
+            <button type="submit" id="askBtn">查一下</button>
+          </form>
+          <div class="explain-result" id="explainResult" hidden></div>
+        </section>
+
+        <section class="card qr-card" id="qrCard">
+          <div class="card-head">
+            <span class="kicker">QR CODE</span>
+            <h3>大屏二维码</h3>
+            <span class="card-meta" id="qrMeta">右上角</span>
+          </div>
+          <div class="qr-body">
+            <img class="qr-preview" id="qrPreview" alt="大屏二维码预览" hidden />
+            <div class="qr-form">
+              <label class="qr-toggle">
+                <input type="checkbox" id="qrEnabled" />
+                <span>在副屏右上角显示</span>
+              </label>
+              <input id="qrCaption" type="text" maxlength="40" placeholder="二维码下方文案（可留空）" aria-label="二维码文案" />
+              <div class="qr-actions">
+                <label class="chip-btn qr-upload" for="qrFile">上传图片</label>
+                <input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card kb-card" id="kbCard">
+          <div class="card-head">
+            <span class="kicker">KNOWLEDGE</span>
+            <h3>术语与文档</h3>
+            <span class="card-meta" id="kbMeta">加载中</span>
+            <button class="card-toggle" id="kbToggle" type="button" aria-expanded="false" aria-controls="kbBody">展开</button>
+          </div>
+          <div class="kb-body" id="kbBody" hidden>
+            <p class="kb-tip">上传讲话稿 / 术语表 / 公司简介（.txt、.md、.csv）或直接粘贴文本，系统自动提取<strong>热词</strong>（让「京博」不被听成「金箔」）与<strong>名词解释</strong>，确认后保存到后台。</p>
+            <div class="kb-upload-row">
+              <label class="chip-btn kb-upload" for="kbFile">上传文档</label>
+              <input id="kbFile" type="file" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv" hidden />
+              <button class="chip-btn" id="kbExtract" type="button">智能提取</button>
+              <span class="kb-file" id="kbFileName">未选择文件</span>
+            </div>
+            <textarea id="kbDocText" rows="3" placeholder="或在这里粘贴文档内容（2 万字以内）"></textarea>
+
+            <label class="kb-label" for="kbHotwords">热词（每行一个）</label>
+            <textarea id="kbHotwords" rows="3" placeholder="京博&#10;京小博"></textarea>
+
+            <label class="kb-label" for="kbAliases">同音纠错（每行「错词=正词」）</label>
+            <textarea id="kbAliases" rows="2" placeholder="金箔=京博"></textarea>
+
+            <label class="kb-label" for="kbGlossary">名词解释（每行「术语：解释」）</label>
+            <textarea id="kbGlossary" rows="4" placeholder="PTP：……"></textarea>
+
+            <label class="kb-label" for="kbContext">背景资料（可选）</label>
+            <textarea id="kbContext" rows="3" placeholder="大会背景、议程要点等，供分析理解语境"></textarea>
+
+            <div class="kb-actions">
+              <button class="btn" id="kbSave" type="button">保存到后台</button>
+              <span class="kb-status" id="kbStatus"></span>
+            </div>
+            <p class="kb-note">保存后：名词解释与同音纠错立即对字幕和大屏分析生效；识别热词在<strong>下一次开始捕获</strong>时生效。</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="dock">
+      <div class="dock-buttons">
+        <button id="startBtn" class="btn primary" type="button"><span class="btn-ico">●</span><span id="startLabel">开始捕获</span></button>
+        <button id="pauseBtn" class="btn light" type="button" disabled>暂停</button>
+        <button id="stopBtn" class="btn outline" type="button" disabled>停止</button>
+      </div>
+      <div class="dock-hint" id="dockHint">先点「开始捕获」→ 在弹窗选择「整个屏幕 / 标签页」→ 勾选「分享系统音频」</div>
+      <div class="dock-side">
+        <span class="net" id="netBadge"><i></i><span id="netText">本地服务在线</span></span>
+        <button id="clearBtn" class="btn ghost" type="button">清空</button>
+      </div>
+    </footer>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

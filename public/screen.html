@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>2026年京博AI大会 · 现场大屏</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/screen.css" />
+</head>
+<body class="tv-body">
+  <div class="tv-brand-fixed" aria-hidden="true">
+    <img class="logo-jb" src="/logo-jingbo.png" alt="" />
+    <span class="logo-x">×</span>
+    <img class="logo-qw" src="/logo-qwenwork.svg" alt="" />
+  </div>
+
+  <div class="tv-bg" aria-hidden="true">
+    <div class="tv-glow glow-a"></div>
+    <div class="tv-glow glow-b"></div>
+    <div class="tv-grid"></div>
+  </div>
+
+  <div class="tv-frame">
+    <header class="tv-top">
+      <div class="tv-brand">
+        <div class="tv-brand-text">
+          <div class="tv-title">2026年京博AI大会</div>
+          <div class="tv-sub">实时听记 · LIVE WALL</div>
+        </div>
+      </div>
+      <div class="tv-status" id="tvStatus" data-state="idle">
+        <i></i><span id="tvStatusText">等待开始</span>
+      </div>
+      <div class="tv-right">
+        <span class="tv-date">2026.12.30</span>
+        <span class="tv-clock" id="tvClock">--:--</span>
+      </div>
+    </header>
+
+    <main class="tv-main">
+      <section class="tv-captions" aria-label="实时字幕">
+        <div class="captions-empty" id="captionsEmpty">
+          <div class="pulse-orb" aria-hidden="true">
+            <span class="ring ring-a"></span>
+            <span class="ring ring-b"></span>
+            <div class="orb-core">听</div>
+          </div>
+          <h2 id="emptyTitle">京小博已就位，正在聆听</h2>
+          <p id="emptyHint">领导开口后，字幕会在这里实时出现</p>
+        </div>
+        <div class="captions-stage" id="captionsStage" hidden>
+          <div class="captions-list" id="captionsList"></div>
+          <div class="tv-partial" id="tvPartial" hidden>
+            <span id="tvPartialText"></span><i class="tv-caret"></i>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tv-insight" id="tvInsight">
+      <div class="insight-mascot">
+        <div class="tv-mascot" id="tvMascot" aria-hidden="true">
+          <img src="/mascot.png" alt="" />
+        </div>
+        <span class="mascot-name">京小博</span>
+      </div>
+      <div class="insight-main">
+        <div class="insight-head">
+          <span class="insight-chip" id="insightChip">核心观点</span>
+          <span class="insight-index" id="insightIndex"></span>
+          <span class="insight-live" id="insightLive"><i></i>AI 实时提炼</span>
+        </div>
+        <div class="insight-body">
+          <p class="insight-text" id="insightText">AI 正在提炼核心观点…</p>
+        </div>
+      </div>
+      <div class="insight-waves" id="insightWaves" aria-hidden="true"></div>
+    </footer>
+  </div>
+
+  <div class="standby" id="standby">
+    <div class="standby-inner">
+      <div class="standby-logo" aria-hidden="true"><img src="/mascot.png" alt="" /></div>
+      <div class="standby-kicker">JINGBO AI CONFERENCE 2026 · 12.30</div>
+      <h1>2026年京博AI大会</h1>
+      <p class="standby-theme">用 AI 提升组织盈利能力</p>
+      <div class="standby-hint" id="standbyHint"><i></i><span>实时听记副屏 · 等待导播开始</span></div>
+    </div>
+  </div>
+
+  <div class="quote-overlay" id="quoteOverlay" hidden role="dialog" aria-label="现场金句">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="quote-card" id="quoteCard">
+      <div class="quote-tag"><span>GOLDEN QUOTE</span><strong>现场金句</strong></div>
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote-big" id="quoteBigText"></p>
+      <div class="quote-foot"><span class="spark">✦</span> 京小博从刚才的讲话里，捕捉到一句金句</div>
+      <div class="quote-timer"><i id="quoteTimerBar"></i></div>
+    </div>
+    <div class="quote-dismiss">点击任意位置继续</div>
+  </div>
+
+  <div class="term-popup" id="termPopup" hidden role="dialog" aria-label="AI 名词卡">
+    <div class="term-pop-head">
+      <span class="term-pop-tag">AI 名词卡</span>
+      <span class="term-pop-secret">京小博秒懂</span>
+    </div>
+    <div class="term-pop-term" id="termPopTerm"></div>
+    <p class="term-pop-def" id="termPopDef"></p>
+    <p class="term-pop-ctx" id="termPopCtx"></p>
+    <div class="term-pop-foot">
+      <span id="termPopFoot">AI 解读 · 仅供参考</span>
+      <span class="term-pop-timer"><b id="termTimerBar"></b></span>
+    </div>
+  </div>
+
+  <div class="tv-qr" id="tvQr" hidden>
+    <div class="tv-qr-frame">
+      <img id="tvQrImg" alt="二维码" />
+      <i class="tv-qr-corner c1"></i><i class="tv-qr-corner c2"></i><i class="tv-qr-corner c3"></i><i class="tv-qr-corner c4"></i>
+    </div>
+    <div class="tv-qr-marquee" aria-label="扫码提示">
+      <div class="tv-qr-track" id="tvQrCaption"></div>
+    </div>
+  </div>
+
+  <div class="tv-banner" id="tvBanner" hidden><i></i><span id="tvBannerText"></span></div>
+
+  <script type="module" src="/screen.js"></script>
+</body>
+</html>

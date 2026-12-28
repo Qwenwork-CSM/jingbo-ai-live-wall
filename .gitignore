@@ -1,0 +1,11 @@
+.env.local
+node_modules/
+tmp/
+*.log
+runtime-settings.json
+
+# === github-autosync 基础忽略（由自动同步维护） ===
+.DS_Store
+.env
+.env.*
+!.env.example

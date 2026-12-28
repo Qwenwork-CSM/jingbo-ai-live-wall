@@ -1,0 +1,17 @@
+{
+  "name": "jingbo-ai-live-wall",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "京博 AI 转型年会 · 75 寸副屏实时听记 Demo（导播台 + 大屏）",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test:resilience": "node tests/asr_resilience.mjs",
+    "test:asr": "node tests/e2e.mjs",
+    "test:ui": "node tests/ui_demo.mjs",
+    "test:mic": "node tests/ui_mic.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
