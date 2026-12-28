@@ -9,3 +9,5 @@ runtime-settings.json
 .env
 .env.*
 !.env.example
+
+# github-autosync smoke test 2026-12-28
